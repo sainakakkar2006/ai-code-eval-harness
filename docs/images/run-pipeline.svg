@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="320" viewBox="0 0 980 320" role="img" aria-label="One evaluation run: submission copied into a fresh temp folder as solution.py, pytest runs in a subprocess with a timeout, the last line of output is parsed, and a JSON report is written">
+  <style>
+    .bg{fill:#ffffff}.box{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1.5}.hot{fill:#ddf4ff;stroke:#54aeff;stroke-width:1.5}
+    .t{font:600 15px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1f2328}
+    .s{font:13px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#59636e}
+    .m{font:12.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#0550ae}
+    .h{font:600 13px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#59636e;letter-spacing:.06em}
+    .ar{stroke:#8c959f;stroke-width:2;fill:none}.ah{fill:#8c959f}.dash{stroke:#54aeff;stroke-width:1.5;stroke-dasharray:6 5;fill:none}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#0d1117}.box{fill:#161b22;stroke:#3d444d}.hot{fill:#0c2d4a;stroke:#1f6feb}
+      .t{fill:#e6edf3}.s{fill:#9198a1}.m{fill:#79c0ff}.h{fill:#9198a1}.ar{stroke:#6e7681}.ah{fill:#6e7681}.dash{stroke:#1f6feb}
+    }
+  </style>
+  <rect class="bg" width="980" height="320" rx="12"/>
+  <text class="h" x="30" y="38">ONE RUN: eval-harness run --problem problems/two_sum --submission ...</text>
+
+  <rect class="box" x="30" y="70" width="160" height="130" rx="10"/>
+  <text class="t" x="46" y="100">Submission</text>
+  <text class="m" x="46" y="128">two_sum_buggy.py</text>
+  <text class="s" x="46" y="156">any file name,</text>
+  <text class="s" x="46" y="176">any author</text>
+
+  <rect class="dash" x="225" y="58" width="420" height="160" rx="12"/>
+  <text class="s" x="240" y="248">fresh temp folder, deleted after the run</text>
+
+  <rect class="hot" x="240" y="70" width="180" height="130" rx="10"/>
+  <text class="t" x="256" y="100">Workspace</text>
+  <text class="m" x="256" y="128">solution.py</text>
+  <text class="m" x="256" y="150">tests/</text>
+  <text class="s" x="256" y="178">tests always import</text>
+  <text class="m" x="256" y="194">from solution</text>
+
+  <rect class="hot" x="450" y="70" width="180" height="130" rx="10"/>
+  <text class="t" x="466" y="100">Subprocess</text>
+  <text class="m" x="466" y="128">python -m pytest</text>
+  <text class="m" x="466" y="146">  -q tests</text>
+  <text class="s" x="466" y="174">killed after</text>
+  <text class="s" x="466" y="192">--timeout (10 s)</text>
+
+  <rect class="box" x="680" y="70" width="120" height="130" rx="10"/>
+  <text class="t" x="696" y="100">Parse</text>
+  <text class="s" x="696" y="126">last line of</text>
+  <text class="s" x="696" y="144">pytest output</text>
+  <text class="m" x="696" y="174">4 failed</text>
+  <text class="m" x="696" y="192">in 0.02s</text>
+
+  <rect class="box" x="830" y="70" width="120" height="130" rx="10"/>
+  <text class="t" x="846" y="100">Report</text>
+  <text class="m" x="846" y="128">status</text>
+  <text class="m" x="846" y="148">exit_code</text>
+  <text class="m" x="846" y="168">pytest{}</text>
+  <text class="m" x="846" y="188">stdout</text>
+
+  <path class="ar" d="M190 135 H232"/><path class="ah" d="M240 135 l-10 -6 v12z"/>
+  <path class="ar" d="M420 135 H442"/><path class="ah" d="M450 135 l-10 -6 v12z"/>
+  <path class="ar" d="M630 135 H672"/><path class="ah" d="M680 135 l-10 -6 v12z"/>
+  <path class="ar" d="M800 135 H822"/><path class="ah" d="M830 135 l-10 -6 v12z"/>
+
+  <text class="s" x="30" y="296">status is one of: passed (pytest exit 0), failed (any other exit code), timeout (child killed, exit_code null).</text>
+</svg>

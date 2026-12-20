@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="360" viewBox="0 0 980 360" role="img" aria-label="What the temp folder, subprocess and timeout protect against, and what they do not: environment variables, files and network are still reachable from a submission">
+  <style>
+    .bg{fill:#ffffff}.yes{fill:#dafbe1;stroke:#4ac26b;stroke-width:1.5}.no{fill:#ffebe9;stroke:#ff8182;stroke-width:1.5}
+    .t{font:600 16px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1f2328}
+    .s{font:14px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1f2328}
+    .n{font:13px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#59636e}
+    .m{font:12.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#1f2328}
+    .h{font:600 13px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#59636e;letter-spacing:.06em}
+    .code{fill:#f6f8fa;stroke:#d0d7de}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#0d1117}.yes{fill:#0f2a1a;stroke:#2ea043}.no{fill:#3a1418;stroke:#da3633}
+      .t{fill:#e6edf3}.s{fill:#e6edf3}.n{fill:#9198a1}.m{fill:#e6edf3}.h{fill:#9198a1}.code{fill:#161b22;stroke:#3d444d}
+    }
+  </style>
+  <rect class="bg" width="980" height="360" rx="12"/>
+  <text class="h" x="30" y="38">ISOLATION HERE MEANS A TEMP FOLDER, A CHILD PROCESS AND A TIMER. NOT A SANDBOX.</text>
+
+  <rect class="yes" x="30" y="58" width="450" height="190" rx="10"/>
+  <text class="t" x="50" y="88">Handled</text>
+  <text class="s" x="50" y="122">+ Infinite loop: killed at the timeout</text>
+  <text class="s" x="50" y="152">+ Crash or sys.exit(): stays in the child process</text>
+  <text class="s" x="50" y="182">+ Leftover files: each run gets a new folder</text>
+  <text class="s" x="50" y="212">+ One slow job does not hang a batch</text>
+
+  <rect class="no" x="500" y="58" width="450" height="190" rx="10"/>
+  <text class="t" x="520" y="88">Not handled</text>
+  <text class="s" x="520" y="122">- Environment variables: copied with</text>
+  <text class="m" x="536" y="142">os.environ.copy()</text>
+  <text class="s" x="520" y="172">- Files outside the temp folder can be read</text>
+  <text class="s" x="520" y="202">- Network access is open</text>
+  <text class="s" x="520" y="232">- No CPU or memory limit, only a time limit</text>
+
+  <rect class="code" x="30" y="266" width="920" height="70" rx="8"/>
+  <text class="n" x="46" y="290">Check: run with DEMO_TOKEN=example-not-real set, submit code that returns it, and it shows up in the report:</text>
+  <text class="m" x="46" y="318" xml:space="preserve">E       AssertionError: assert (0, 'example-not-real') == (0, 1)</text>
+</svg>

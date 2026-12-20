@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="290" viewBox="0 0 980 290" role="img" aria-label="Batch score for examples/batch_manifest.json: two-sum-buggy earns 0 of 2 points, normalize-event-reference 3 of 3, dependency-order-reference 5 of 5, total 8 of 10 points, 80.0 percent">
+  <style>
+    .bg{fill:#ffffff}.track{fill:#eaeef2}.ok{fill:#2da44e}.bad{fill:#ff8182}
+    .t{font:600 15px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1f2328}
+    .s{font:13px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#59636e}
+    .m{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#1f2328}
+    .big{font:600 28px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1f2328}
+    .h{font:600 13px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#59636e;letter-spacing:.06em}
+    .lbl{font:600 12px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#ffffff}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#0d1117}.track{fill:#21262d}.ok{fill:#238636}.bad{fill:#da3633}
+      .t{fill:#e6edf3}.s{fill:#9198a1}.m{fill:#e6edf3}.big{fill:#e6edf3}.h{fill:#9198a1}
+    }
+  </style>
+  <rect class="bg" width="980" height="290" rx="12"/>
+  <text class="h" x="30" y="38">eval-harness batch --manifest examples/batch_manifest.json</text>
+
+  <text class="m" x="30" y="84">two-sum-buggy</text>
+  <rect class="track" x="320" y="70" width="80" height="20" rx="4"/>
+  <text class="s" x="416" y="85">failed, 0 / 2 points</text>
+
+  <text class="m" x="30" y="124">normalize-event-reference</text>
+  <rect class="ok" x="320" y="110" width="120" height="20" rx="4"/>
+  <text class="s" x="456" y="125">passed, 3 / 3 points</text>
+
+  <text class="m" x="30" y="164">dependency-order-reference</text>
+  <rect class="ok" x="320" y="150" width="200" height="20" rx="4"/>
+  <text class="s" x="536" y="165">passed, 5 / 5 points</text>
+
+  <text class="t" x="30" y="224">Suite total</text>
+  <rect class="bad" x="320" y="206" width="80" height="28" rx="4"/>
+  <rect class="ok" x="400" y="206" width="320" height="28" rx="4"/>
+  <text class="lbl" x="334" y="225">2 lost</text>
+  <text class="lbl" x="414" y="225">8 earned</text>
+  <text class="big" x="745" y="230">80.0%</text>
+  <text class="s" x="30" y="266">Bar length is points, not job count. A job is all or nothing: it earns its points only if every test passes.</text>
+</svg>

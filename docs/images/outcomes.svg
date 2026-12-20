@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="300" viewBox="0 0 980 300" role="img" aria-label="Three real runs against two_sum: the reference solution passes 4 of 4, the buggy submission fails 4 of 4, and an infinite loop is reported as timeout after 3 seconds">
+  <style>
+    .bg{fill:#ffffff}.card{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1.5}
+    .ok{fill:#1a7f37}.bad{fill:#cf222e}.to{fill:#9a6700}
+    .t{font:600 16px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1f2328}
+    .s{font:13px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#59636e}
+    .m{font:12.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#1f2328}
+    .pill{font:600 12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#ffffff}
+    .h{font:600 13px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#59636e;letter-spacing:.06em}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#0d1117}.card{fill:#161b22;stroke:#3d444d}
+      .ok{fill:#238636}.bad{fill:#da3633}.to{fill:#9e6a03}
+      .t{fill:#e6edf3}.s{fill:#9198a1}.m{fill:#e6edf3}.h{fill:#9198a1}
+    }
+  </style>
+  <rect class="bg" width="980" height="300" rx="12"/>
+  <text class="h" x="30" y="38">THREE REAL RUNS AGAINST problems/two_sum (4 TESTS)</text>
+
+  <rect class="card" x="30" y="60" width="290" height="210" rx="10"/>
+  <rect class="ok" x="50" y="78" width="74" height="24" rx="12"/><text class="pill" x="62" y="95">passed</text>
+  <text class="t" x="50" y="132">Reference solution</text>
+  <text class="m" x="50" y="156">two_sum/solution.py</text>
+  <text class="m" x="50" y="194">"4 passed in 0.01s"</text>
+  <text class="m" x="50" y="216">exit_code: 0</text>
+  <text class="s" x="50" y="248">CLI exits 0</text>
+
+  <rect class="card" x="345" y="60" width="290" height="210" rx="10"/>
+  <rect class="bad" x="365" y="78" width="66" height="24" rx="12"/><text class="pill" x="377" y="95">failed</text>
+  <text class="t" x="365" y="132">Buggy submission</text>
+  <text class="m" x="365" y="156">submissions/two_sum_buggy.py</text>
+  <text class="m" x="365" y="194">"4 failed in 0.02s"</text>
+  <text class="m" x="365" y="216">assert (1, 0) == (0, 1)</text>
+  <text class="s" x="365" y="248">indices reversed, never raises</text>
+
+  <rect class="card" x="660" y="60" width="290" height="210" rx="10"/>
+  <rect class="to" x="680" y="78" width="74" height="24" rx="12"/><text class="pill" x="688" y="95">timeout</text>
+  <text class="t" x="680" y="132">Infinite loop</text>
+  <text class="m" x="680" y="156">while True: pass</text>
+  <text class="m" x="680" y="194">--timeout 3</text>
+  <text class="m" x="680" y="216">exit_code: null, 3.01 s</text>
+  <text class="s" x="680" y="248">child killed, grader keeps going</text>
+</svg>
