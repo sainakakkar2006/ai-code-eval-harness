@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import xml.etree.ElementTree as ET
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
@@ -52,8 +53,10 @@ def evaluate_submission(
         raise FileNotFoundError(f"Submission file does not exist: {submission_path}")
 
     start = time.perf_counter()
-    with tempfile.TemporaryDirectory(prefix="eval-harness-") as temp_name:
+    with tempfile.TemporaryDirectory(prefix="eval-harness-") as temp_name, \
+            tempfile.TemporaryDirectory(prefix="eval-harness-report-") as report_dir:
         workspace = Path(temp_name)
+        junit_path = Path(report_dir) / "junit.xml"
         shutil.copy2(submission_path, workspace / "solution.py")
         shutil.copytree(tests_path, workspace / "tests")
 
@@ -62,7 +65,7 @@ def evaluate_submission(
 
         try:
             completed = subprocess.run(
-                [python_executable, "-m", "pytest", "-q", "tests"],
+                [python_executable, "-m", "pytest", "-q", f"--junitxml={junit_path}", "tests"],
                 cwd=workspace,
                 env=env,
                 text=True,
@@ -73,7 +76,10 @@ def evaluate_submission(
             stdout = completed.stdout
             stderr = completed.stderr
             exit_code: int | None = completed.returncode
-            status = "passed" if completed.returncode == 0 else "failed"
+            # The exit code alone can be faked: a submission that calls os._exit(0)
+            # at import ends pytest with code 0 before any test runs. Also require
+            # pytest's own report to show tests that ran with no failures or errors.
+            status = "passed" if completed.returncode == 0 and _junit_all_passed(junit_path) else "failed"
         except subprocess.TimeoutExpired as exc:
             stdout = exc.stdout or ""
             stderr = exc.stderr or ""
@@ -155,6 +161,23 @@ def parse_pytest_summary(output: str) -> dict[str, Any]:
 
     counts["summary"] = summary
     return counts
+
+
+def _junit_all_passed(junit_path: Path) -> bool:
+    if not junit_path.is_file():
+        return False
+    try:
+        root = ET.parse(junit_path).getroot()
+    except ET.ParseError:
+        return False
+    suites = [root] if root.tag == "testsuite" else root.findall("testsuite")
+    ran = failed = 0
+    for suite in suites:
+        tests = int(suite.get("tests", 0))
+        skipped = int(suite.get("skipped", 0))
+        ran += tests - skipped
+        failed += int(suite.get("failures", 0)) + int(suite.get("errors", 0))
+    return ran > 0 and failed == 0
 
 
 def write_json_report(report: dict[str, Any], out_path: str | Path) -> None:

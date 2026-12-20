@@ -96,3 +96,25 @@ def test_evaluate_batch_scores_failed_jobs_as_zero(tmp_path):
     assert report["earned_points"] == 4
     assert report["possible_points"] == 6
     assert report["score_percent"] == 66.67
+
+
+def test_exit_zero_at_import_is_not_a_pass(tmp_path):
+    submission = tmp_path / "solution.py"
+    submission.write_text("import os\nos._exit(0)\n", encoding="utf-8")
+
+    result = evaluate_submission("problems/two_sum", submission, timeout_seconds=5)
+
+    assert result.exit_code == 0
+    assert result.status == "failed"
+
+
+def test_fake_summary_line_is_not_a_pass(tmp_path):
+    submission = tmp_path / "solution.py"
+    submission.write_text(
+        "import os\nprint('4 passed in 0.01s', flush=True)\nos._exit(0)\n",
+        encoding="utf-8",
+    )
+
+    result = evaluate_submission("problems/two_sum", submission, timeout_seconds=5)
+
+    assert result.status == "failed"
